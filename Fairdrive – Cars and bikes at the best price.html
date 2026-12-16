@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fairdrive – Cars and bikes at the best price</title>
+<meta name="claude:search" content="A marketplace for buying used cars and motorcycles. Every listing shows its asking price against the market value, so shoppers can see the best deals, filter by budget, compare up to three vehicles and send an offer. Also known as a used vehicle price comparison site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#F1F4F1;--surface:#fff;--ink:#12261F;--muted:#5B6B64;--line:#D5DDD8;--brand:#0F5C4A;--brand-ink:#fff;--great:#0F8B6D;--fair:#C98A00;--high:#C2334A;--track:#E3E9E5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1713;--surface:#16231D;--ink:#E7F0EB;--muted:#94A79D;--line:#2A3B33;--brand:#3FBF9B;--brand-ink:#08261D;--great:#3FBF9B;--fair:#E8B33A;--high:#F0687D;--track:#243229}}
+:root[data-theme="dark"]{--bg:#0E1713;--surface:#16231D;--ink:#E7F0EB;--muted:#94A79D;--line:#2A3B33;--brand:#3FBF9B;--brand-ink:#08261D;--great:#3FBF9B;--fair:#E8B33A;--high:#F0687D;--track:#243229}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0;line-height:1.1}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px}
+.bar span{color:var(--muted);font-size:14px}
+.hero{padding:44px 0 28px}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:800;max-width:14ch;letter-spacing:-.02em}
+.hero p{max-width:52ch;color:var(--muted);margin:14px 0 0;font-size:18px}
+.tools{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input[type=search],input[type=number],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.count{margin:22px 0 12px;color:var(--muted)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));padding-bottom:120px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:var(--track);color:var(--brand);padding:14px 20px;display:flex;justify-content:center}
+.pic svg{width:100%;max-width:280px;height:auto}
+.body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:20px}
+.meta{color:var(--muted);font-size:14px}
+.price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px}
+.price s{font:400 15px "DM Sans",sans-serif;color:var(--muted);margin-left:8px}
+.deal{font-weight:700;font-size:14px}
+.deal.great{color:var(--great)}.deal.fair{color:var(--fair)}.deal.high{color:var(--high)}
+.meter{height:8px;background:var(--track);border-radius:4px;position:relative}
+.meter i{position:absolute;top:-4px;width:6px;height:16px;border-radius:3px;background:currentColor;transform:translateX(-3px)}
+.meter b{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--muted);opacity:.5}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.btn{flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--brand);font:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:var(--brand-ink)}
+.btn.alt{background:transparent;color:var(--brand)}
+.btn.alt[aria-pressed=true]{background:var(--track)}
+.row .btn{padding:10px 6px;font-size:14px}.tag{font:700 12px "DM Sans",sans-serif;background:var(--track);color:var(--brand);border-radius:999px;padding:2px 8px;vertical-align:middle;white-space:nowrap}.tabs{flex-wrap:wrap}.emi{display:grid;gap:8px}.emi-big{font:800 30px "Bricolage Grotesque",sans-serif}.emi-big span{font:400 14px "DM Sans",sans-serif;color:var(--muted);margin-left:4px}.spec-line{font-size:14px;color:var(--muted)}.spec{border-collapse:collapse;width:100%;font-size:14px}.spec th,.spec td{text-align:left;padding:6px 0;border-top:1px solid var(--line)}.spec th{color:var(--muted);font-weight:500;width:45%}.feat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.feat li{background:var(--track);border-radius:999px;padding:4px 10px;font-size:13px}.sheet.wide{max-width:520px;max-height:90vh;overflow:auto}.sheet h3{font-size:17px;margin-top:4px}.empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+.tray{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .2s}
+.tray.on{transform:none}
+.tray .in{max-width:1100px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cmp{overflow-x:auto;max-width:1100px;margin:10px auto 0}
+.cmp table{border-collapse:collapse;width:100%;font-size:14px}
+.cmp th,.cmp td{text-align:left;padding:6px 10px;border-top:1px solid var(--line);white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal.on{display:flex}
+.sheet{background:var(--surface);border-radius:14px;padding:22px;max-width:420px;width:100%;display:grid;gap:12px}
+.sheet h2{font-size:24px}
+.note{font-size:14px;color:var(--muted);min-height:21px}
+.note.ok{color:var(--great);font-weight:700}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){.tray{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="logo">Fairdrive</div><span>Sample listings for demonstration</span></div></header>
+<main class="wrap">
+<section class="hero">
+<h1>Pay less for your next car or bike</h1>
+<p>Every listing shows its price next to the market value, so you can see which ones are priced below the market and send an offer in seconds.</p>
+</section>
+<section class="tools" aria-label="Filters">
+<div><label>Show</label><div class="tabs" id="tabs"><button data-t="all" aria-pressed="true">All</button><button data-t="car" aria-pressed="false">Cars</button><button data-t="bike" aria-pressed="false">Bikes</button><button data-t="foreign" aria-pressed="false">Foreign</button></div></div>
+<div><label for="q">Search make or model</label><input id="q" type="search" placeholder="Swift, Classic 350…"></div>
+<div><label for="max">Budget up to <span id="maxv"></span></label><input id="max" type="range" min="50000" max="8000000" step="25000" value="8000000"></div>
+<div><label for="sort">Sort by</label><select id="sort"><option value="deal">Best deal first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Newest first</option></select></div>
+</section>
+<p class="count" id="count" aria-live="polite"></p>
+<section class="grid" id="grid"></section>
+</main>
+<footer><div class="wrap">Market values, original prices and EMI figures are sample estimates for this demo. Check the vehicle, papers and seller in person before paying.</div></footer>
+
+<div class="tray" id="tray"><div class="in"><strong id="tcount"></strong><div style="display:flex;gap:8px"><button class="btn alt" id="clear" style="flex:none">Clear</button></div></div><div class="cmp" id="cmp"></div></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet">
+<h2 id="mt"></h2>
+<div class="meta" id="mm"></div>
+<div><label for="offer">Your offer (₹)</label><input id="offer" type="number" min="1" step="1000"></div>
+<div class="note" id="note"></div>
+<div class="row"><button class="btn alt" id="cancel">Close</button><button class="btn" id="send">Send offer</button></div>
+</div></div>
+
+<div class="modal" id="dmodal" role="dialog" aria-modal="true" aria-label="Vehicle details"><div class="sheet wide"><div id="dbody"></div><div class="note">Specs are sample data for this demo.</div><div class="row"><button class="btn alt" id="dclose">Close</button><button class="btn" id="doffer">Make offer</button></div></div></div>
+<script>
+var V=[
+{id:1,t:'car',n:'Maruti Swift VXi',y:2020,km:34000,f:'Petrol',p:520000,m:575000},
+{id:2,t:'car',n:'Hyundai Creta SX',y:2019,km:52000,f:'Diesel',p:1090000,m:1120000},
+{id:3,t:'car',n:'Tata Nexon XZ+',y:2021,km:28000,f:'Petrol',p:915000,m:880000},
+{id:4,t:'car',n:'Honda City ZX',y:2018,km:61000,f:'Petrol',p:780000,m:860000},
+{id:5,t:'car',n:'Toyota Innova Crysta',y:2017,km:96000,f:'Diesel',p:1420000,m:1450000},
+{id:6,t:'car',n:'Mahindra XUV300 W8',y:2022,km:19000,f:'Diesel',p:1190000,m:1240000},
+{id:7,t:'car',n:'Maruti Alto K10',y:2019,km:41000,f:'Petrol',p:290000,m:335000},
+{id:8,t:'car',n:'Kia Seltos HTK+',y:2020,km:45000,f:'Petrol',p:1030000,m:1010000},
+{id:9,t:'bike',n:'Royal Enfield Classic 350',y:2021,km:14000,f:'Petrol',p:155000,m:178000},
+{id:10,t:'bike',n:'Bajaj Pulsar NS200',y:2020,km:22000,f:'Petrol',p:98000,m:112000},
+{id:11,t:'bike',n:'TVS Apache RTR 160',y:2022,km:9000,f:'Petrol',p:92000,m:90000},
+{id:12,t:'bike',n:'Honda Activa 6G',y:2021,km:16000,f:'Petrol',p:56000,m:64000},
+{id:13,t:'bike',n:'KTM Duke 250',y:2019,km:27000,f:'Petrol',p:152000,m:170000},
+{id:14,t:'bike',n:'Yamaha MT-15',y:2022,km:8000,f:'Petrol',p:135000,m:139000},
+{id:15,t:'bike',n:'Hero Splendor Plus',y:2020,km:30000,f:'Petrol',p:41000,m:48000},
+{id:16,t:'bike',n:'Ather 450X',y:2022,km:11000,f:'Electric',p:105000,m:104000},
+{id:17,t:'car',n:'BMW 320d Luxury Line',y:2019,km:48000,f:'Diesel',p:3050000,m:3300000,fo:1},
+{id:18,t:'car',n:'Mercedes-Benz C 220d',y:2018,km:55000,f:'Diesel',p:3000000,m:3150000,fo:1},
+{id:19,t:'car',n:'Audi Q5 40 TDI',y:2019,km:42000,f:'Diesel',p:4100000,m:4300000,fo:1},
+{id:20,t:'car',n:'Volkswagen Polo GT TSI',y:2019,km:36000,f:'Petrol',p:720000,m:780000,fo:1},
+{id:21,t:'car',n:'Toyota Camry Hybrid',y:2020,km:22000,f:'Hybrid',p:3150000,m:3000000,fo:1},
+{id:22,t:'car',n:'Ford Mustang GT',y:2018,km:24000,f:'Petrol',p:4900000,m:5200000,fo:1}
+];
+var X={
+1:['1197 cc, 4-cylinder','Manual, 5-speed','1st owner','22 kmpl','82 bhp',['Dual airbags','ABS with EBD','Touchscreen infotainment','Power windows','Rear parking sensors']],
+2:['1493 cc diesel','Manual, 6-speed','2nd owner','21 kmpl','113 bhp',['Sunroof','Touchscreen with Android Auto','Cruise control','Rear camera','ABS with EBD']],
+3:['1199 cc turbo petrol','Manual, 6-speed','1st owner','17 kmpl','118 bhp',['Dual airbags','Projector headlamps','Touchscreen','Rear camera','Automatic AC','Alloy wheels']],
+4:['1497 cc petrol','Automatic, CVT','2nd owner','17 kmpl','119 bhp',['Sunroof','Leather seats','Cruise control','Rear camera','Keyless entry']],
+5:['2393 cc diesel','Manual, 5-speed','2nd owner','14 kmpl','148 bhp',['7 seats','Captain seats','Rear AC vents','Multiple airbags','Touchscreen']],
+6:['1497 cc diesel','Manual, 6-speed','1st owner','20 kmpl','115 bhp',['Sunroof','Dual-zone climate control','Touchscreen','Rear camera','Alloy wheels']],
+7:['998 cc petrol','Manual, 5-speed','1st owner','24 kmpl','67 bhp',['Dual airbags','ABS','Power steering','Central locking','Music system']],
+8:['1497 cc petrol','Manual, 6-speed','2nd owner','16 kmpl','113 bhp',['Touchscreen','Rear camera','Alloy wheels','Cruise control','Auto headlamps']],
+9:['349 cc single-cylinder','Manual, 5-speed','1st owner','35 kmpl','20 bhp',['Dual-channel ABS','Front disc brake','LED tail lamp','Digital-analog cluster','Alloy wheels']],
+10:['199 cc liquid-cooled','Manual, 6-speed','1st owner','35 kmpl','24.5 bhp',['Perimeter frame','Digital console','Disc brakes front and rear','ABS','LED tail lamp']],
+11:['159 cc oil-cooled','Manual, 5-speed','1st owner','45 kmpl','16 bhp',['Disc brake','LED daytime lamp','Digital console','Tubeless tyres','Self start']],
+12:['109 cc','Automatic, CVT','2nd owner','50 kmpl','7.7 bhp',['Under-seat storage','External fuel cap','Silent start','Combined braking']],
+13:['248 cc liquid-cooled','Manual, 6-speed','2nd owner','30 kmpl','30 bhp',['Slipper clutch','Dual-channel ABS','LED headlamp','Digital display']],
+14:['155 cc liquid-cooled','Manual, 6-speed','1st owner','45 kmpl','18.4 bhp',['Variable valve actuation','Dual-channel ABS','LED headlamp','Upside-down forks','Slipper clutch']],
+15:['97 cc air-cooled','Manual, 4-speed','2nd owner','70 kmpl','8 bhp',['Self start and kick start','Idle-stop system','Alloy wheels','Tubeless tyres']],
+16:['6 kW electric motor','Automatic','1st owner','105 km range','8.5 bhp',['Touchscreen dashboard','Ride modes','Regenerative braking','Disc brakes','Keyless start']],
+17:['1995 cc turbo diesel','Automatic, 8-speed','1st owner','19 kmpl','190 bhp',['Leather seats','Panoramic sunroof','iDrive touchscreen','Parking assist','Multiple airbags']],
+18:['1950 cc turbo diesel','Automatic, 9-speed','2nd owner','18 kmpl','192 bhp',['Leather seats','Ambient lighting','Touchscreen with navigation','Rear camera','Multiple airbags']],
+19:['1968 cc turbo diesel','Automatic, 7-speed','1st owner','14 kmpl','187 bhp',['Quattro all-wheel drive','Panoramic sunroof','Digital cockpit display','Leather seats','Parking sensors']],
+20:['999 cc turbo petrol','Automatic, 7-speed DSG','2nd owner','16 kmpl','108 bhp',['Dual airbags','ABS with EBD','Touchscreen','Cruise control','Alloy wheels']],
+21:['2487 cc petrol hybrid','Automatic, CVT','1st owner','19 kmpl','215 bhp combined',['Hybrid system','Leather seats','Sunroof','Multiple airbags','Rear camera']],
+22:['4951 cc V8 petrol','Automatic, 6-speed','1st owner','8 kmpl','395 bhp',['V8 engine','Rear-wheel drive','Launch control','Leather seats','Touchscreen']]
+};
+var O={1:690000,2:1400000,3:1050000,4:1300000,5:1900000,6:1350000,7:420000,8:1250000,9:210000,10:140000,11:112000,12:80000,13:205000,14:170000,15:63000,16:150000,17:4200000,18:4000000,19:5500000,20:1050000,21:3800000,22:7400000};
+var S={t:'all',q:'',max:8000000,sort:'deal',cmp:[]};
+var $=function(i){return document.getElementById(i)};
+var money=function(n){return '₹'+n.toLocaleString('en-IN')};
+var pct=function(v){return (v.m-v.p)/v.m*100};
+var CAR='<svg viewBox="0 0 150 62" fill="currentColor" aria-hidden="true"><path d="M10 44 L16 31 Q21 20 36 19 L92 19 Q106 20 116 32 L136 37 Q142 39 142 45 L142 48 L10 48 Z"/><circle cx="42" cy="49" r="10" fill="var(--track)" stroke="currentColor" stroke-width="5"/><circle cx="110" cy="49" r="10" fill="var(--track)" stroke="currentColor" stroke-width="5"/></svg>';
+var BIKE='<svg viewBox="0 0 150 62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="42" r="14"/><circle cx="120" cy="42" r="14"/><path d="M30 42 L55 22 L95 22 L120 42 M62 22 L72 42 L95 42 M95 22 L104 12 L116 12 M50 18 H66"/></svg>';
+var PIC={1:['hatch','#C8342F'],2:['suv','#2D4A7A'],3:['suv','#2E9C8B'],4:['sedan','#8C9296'],5:['mpv','#9A8F7A'],6:['suv','#D9812B'],7:['hatch','#F0C23A'],8:['suv','#3A3F47'],9:['cruiser','#1F5F4A'],10:['naked','#1E5AA8'],11:['naked','#C8342F'],12:['scooter','#7B5EA7'],13:['naked','#E07A1F'],14:['naked','#1C2A44'],15:['commuter','#444444'],16:['scooter','#4DB36F'],17:['sedan','#2B4C7E'],18:['sedan','#B7BCC2'],19:['suv','#7A1F2B'],20:['hatch','#E5E7EA'],21:['sedan','#23262B'],22:['coupe','#D9A400']};
+var SH={
+hatch:['M14 64 L14 52 Q14 46 22 44 L44 40 L62 26 Q66 23 72 23 L128 23 Q136 23 142 30 L156 42 L178 46 Q186 48 186 56 L186 64 Z',['M64 40 L72 29 L95 29 L95 40 Z','M101 29 L128 29 L142 40 L101 40 Z'],12,66],
+suv:['M12 66 L12 46 Q12 40 20 38 L46 34 L62 18 Q66 15 72 15 L140 15 Q148 15 154 22 L170 36 L182 40 Q188 42 188 50 L188 66 Z',['M66 34 L74 20 L96 20 L96 34 Z','M102 20 L138 20 L150 34 L102 34 Z'],13,68],
+sedan:['M10 64 L10 54 Q10 48 18 46 L50 42 L72 28 Q76 25 84 25 L124 25 Q132 25 140 32 L152 42 L180 46 Q190 48 190 56 L190 64 Z',['M66 42 L78 29 L100 29 L100 42 Z','M106 29 L124 29 L138 42 L106 42 Z'],12,66],
+mpv:['M10 66 L10 48 Q10 42 18 40 L50 36 L66 20 Q70 17 76 17 L150 17 Q158 17 162 24 L170 38 L184 42 Q190 44 190 52 L190 66 Z',['M68 36 L76 22 L98 22 L98 36 Z','M103 22 L128 22 L128 36 L103 36 Z','M133 22 L152 22 L162 36 L133 36 Z'],13,68],
+coupe:['M10 64 L10 56 Q10 50 18 48 L56 44 L82 32 Q88 28 98 28 L122 28 Q132 29 140 36 L152 44 L182 48 Q192 50 192 58 L192 64 Z',['M84 44 L92 32 L108 32 L108 44 Z','M113 32 L122 32 L134 44 L113 44 Z'],12,66]};
+function wl(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="#1b1b1b" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="'+(r-8)+'" fill="none" stroke="#9aa6a0" stroke-width="2"/>'}
+function car(k,c){var s=SH[k];return '<path d="'+s[0]+'" fill="'+c+'" stroke="#0004" stroke-width="1.5"/>'+s[1].map(function(w){return '<path d="'+w+'" fill="#cfe0ea" stroke="#0004"/>'}).join('')+'<rect x="177" y="49" width="8" height="5" rx="2" fill="#ffe9a8"/><rect x="11" y="50" width="5" height="6" fill="#ff5a5a"/><circle cx="50" cy="'+s[3]+'" r="'+s[2]+'" fill="#1b1b1b"/><circle cx="50" cy="'+s[3]+'" r="'+(s[2]*0.5)+'" fill="#cfd6d2"/><circle cx="150" cy="'+s[3]+'" r="'+s[2]+'" fill="#1b1b1b"/><circle cx="150" cy="'+s[3]+'" r="'+(s[2]*0.5)+'" fill="#cfd6d2"/>'}
+function bike(k,c){
+ var l='stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" fill="none"',f='fill="'+c+'" stroke="#0004" stroke-width="1.5"';
+ var w=k=='scooter'?wl(52,66,13)+wl(150,66,13):wl(46,64,17)+wl(154,64,17);
+ var b={
+ cruiser:'<path d="M46 64 L82 54 M154 64 L134 34 M134 34 L124 26 L110 26" '+l+'/><path d="M84 38 Q96 28 120 34 L116 48 L84 48 Z" '+f+'/><path d="M54 44 Q70 40 84 44 L84 50 L54 50 Z" fill="#222"/><rect x="88" y="50" width="28" height="16" rx="3" fill="#555"/><path d="M30 54 Q46 40 64 52 M140 52 Q154 42 170 54" stroke="'+c+'" stroke-width="4" fill="none"/><circle cx="140" cy="36" r="5" fill="#ffe9a8"/>',
+ naked:'<path d="M46 64 L92 58 M154 64 L138 36 M138 36 L132 30 L124 30" '+l+'/><path d="M96 34 L128 34 L122 46 L92 46 Z" '+f+'/><path d="M50 38 L88 40 L92 46 L58 48 Z" '+f+'/><rect x="92" y="46" width="28" height="18" rx="3" fill="#444"/><circle cx="141" cy="39" r="4" fill="#ffe9a8"/>',
+ commuter:'<path d="M46 64 L88 56 M154 64 L136 34 M136 34 L128 28 L118 28" '+l+'/><path d="M98 36 L124 36 L120 46 L98 46 Z" '+f+'/><path d="M48 44 L96 44 L96 49 L48 49 Z" fill="#222"/><rect x="92" y="49" width="26" height="16" rx="3" fill="#555"/><path d="M34 52 Q46 44 62 52" stroke="'+c+'" stroke-width="4" fill="none"/><circle cx="139" cy="38" r="4" fill="#ffe9a8"/>',
+ scooter:'<path d="M30 64 Q28 38 58 34 L100 36 L104 52 L40 58 Z" '+f+'/><rect x="100" y="52" width="34" height="8" rx="3" fill="#444"/><path d="M128 58 L136 30 L146 30 L146 58 Z" '+f+'/><path d="M146 36 L150 66 M141 30 L134 18 M126 18 L142 18" '+l+'/><path d="M50 34 Q76 28 100 34 L100 38 L50 38 Z" fill="#222"/><circle cx="147" cy="34" r="4" fill="#ffe9a8"/>'};
+ return w+b[k]}
+function pic(v){var p=PIC[v.id];return '<svg viewBox="0 0 200 90" role="img" aria-label="Illustration of '+v.n+'"><ellipse cx="100" cy="82" rx="88" ry="5" fill="#000" opacity=".15"/>'+(v.t=='car'?car(p[0],p[1]):bike(p[0],p[1]))+'</svg>'}
+var dv=null;
+function emi(P,rate,m){var r=rate/1200;return r?Math.round(P*r*Math.pow(1+r,m)/(Math.pow(1+r,m)-1)):Math.round(P/m)}
+function emiDef(v){return emi(v.p*0.8,v.t=='car'?9.5:11,v.t=='car'?60:36)}
+function calc(v){var dp=+$('edown').value,rt=+$('erate').value,mo=+$('eten').value,down=Math.round(v.p*dp/100),loan=v.p-down,e=emi(loan,rt,mo),tot=e*mo;
+ $('edv').textContent=dp+'% ('+money(down)+')';$('erv').textContent=rt+'%';
+ $('eout').innerHTML='<div class="emi-big">'+money(e)+'<span>per month</span></div><table class="spec"><tr><th>Loan amount</th><td>'+money(loan)+'</td></tr><tr><th>Total interest</th><td>'+money(tot-loan)+'</td></tr><tr><th>Total you pay (with down payment)</th><td>'+money(tot+down)+'</td></tr></table>'}
+function rate(v){var p=pct(v);return p>=8?['great','Great deal']:p>=0?['fair','Fair price']:['high','Above market']}
+function list(){
+ var a=V.filter(function(v){return (S.t=='all'||(S.t=='foreign'?v.fo:v.t==S.t))&&v.p<=S.max&&v.n.toLowerCase().indexOf(S.q.toLowerCase())>-1});
+ a.sort(function(x,y){return S.sort=='deal'?pct(y)-pct(x):S.sort=='low'?x.p-y.p:S.sort=='high'?y.p-x.p:y.y-x.y});
+ return a}
+function render(){
+ var a=list();
+ $('count').textContent=a.length+(a.length==1?' vehicle':' vehicles')+' found';
+ $('grid').innerHTML=a.length?a.map(function(v){
+  var r=rate(v),p=pct(v),pos=Math.max(4,Math.min(96,50-p*2.5)),on=S.cmp.indexOf(v.id)>-1;
+  var d=p>=0?'You save '+money(v.m-v.p)+' ('+p.toFixed(0)+'%)':money(v.p-v.m)+' over market value';
+  return '<article class="card"><div class="pic">'+pic(v)+'</div><div class="body"><h3>'+v.n+(v.fo?' <span class="tag">Foreign brand</span>':'')+'</h3>'+
+  '<div class="meta">'+v.y+' · '+v.km.toLocaleString('en-IN')+' km · '+v.f+'</div>'+'<div class="spec-line">'+X[v.id][0]+' · '+X[v.id][1].split(',')[0]+' · '+X[v.id][3]+'</div>'+
+  '<div class="price">'+money(v.p)+'<s>'+money(v.m)+'</s></div>'+'<div class="spec-line">Original price when new: '+money(O[v.id])+'</div>'+'<div class="spec-line">EMI from <b>'+money(emiDef(v))+'</b> per month</div>'+
+  '<div class="deal '+r[0]+'">'+r[1]+' – '+d+'</div>'+
+  '<div><div class="meter '+r[0]+'" style="color:var(--'+(r[0]=='great'?'great':r[0]=='fair'?'fair':'high')+')"><b></b><i style="left:'+pos+'%"></i></div><div class="scale"><span>Below market</span><span>Above market</span></div></div>'+
+  '<div class="row"><button class="btn alt" data-d="'+v.id+'">Details</button><button class="btn" data-o="'+v.id+'">Make offer</button><button class="btn alt" data-c="'+v.id+'" aria-pressed="'+on+'">'+(on?'Added':'Compare')+'</button></div></div></article>'}).join(''):
+  '<div class="empty">No vehicles match. Raise your budget or clear the search to see more.</div>';
+ tray()}
+function tray(){
+ var c=S.cmp.map(function(i){return V.filter(function(v){return v.id==i})[0]});
+ $('tray').classList.toggle('on',c.length>0);
+ $('tcount').textContent=c.length+' of 3 selected to compare';
+ if(!c.length){$('cmp').innerHTML='';return}
+ var rows=[['Price',function(v){return money(v.p)}],['Original price (new)',function(v){return money(O[v.id])}],['EMI per month (estimate)',function(v){return money(emiDef(v))}],['Market value',function(v){return money(v.m)}],['You save',function(v){return pct(v)>=0?money(v.m-v.p):'–'}],['Year',function(v){return v.y}],['Driven',function(v){return v.km.toLocaleString('en-IN')+' km'}],['Fuel',function(v){return v.f}],['Engine',function(v){return X[v.id][0]}],['Power',function(v){return X[v.id][4]}],['Transmission',function(v){return X[v.id][1]}],['Mileage or range',function(v){return X[v.id][3]}],['Owner',function(v){return X[v.id][2]}]];
+ $('cmp').innerHTML='<table><tr><th></th>'+c.map(function(v){return '<th>'+v.n+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr><th>'+r[0]+'</th>'+c.map(function(v){return '<td>'+r[1](v)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+var cur=null;
+$('grid').addEventListener('click',function(e){
+ var o=e.target.getAttribute('data-o'),c=e.target.getAttribute('data-c');
+ if(c){c=+c;var i=S.cmp.indexOf(c);if(i>-1)S.cmp.splice(i,1);else if(S.cmp.length<3)S.cmp.push(c);else{$('tcount').textContent='You can compare up to 3 vehicles. Remove one first.';return}render()}
+ if(o){cur=V.filter(function(v){return v.id==+o})[0];$('mt').textContent=cur.n;$('mm').textContent='Asking '+money(cur.p)+' · Market value '+money(cur.m);$('offer').value=Math.round(cur.p*0.95/1000)*1000;$('note').className='note';$('note').textContent='Offers near or below the market value are often accepted.';$('modal').classList.add('on');$('offer').focus()}});
+$('cancel').onclick=function(){$('modal').classList.remove('on')};
+$('modal').addEventListener('click',function(e){if(e.target==this)this.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key=='Escape'){$('modal').classList.remove('on');$('dmodal').classList.remove('on')}});
+$('send').onclick=function(){var x=+$('offer').value,n=$('note');
+ if(!x||x<=0){n.className='note';n.textContent='Enter an amount in rupees to send your offer.';return}
+ if(x<cur.p*0.7){n.className='note';n.textContent='That is more than 30% below the asking price. Try a higher offer.';return}
+ n.className='note ok';n.textContent='Offer of '+money(x)+' sent to the seller. They usually reply within a day.'};
+$('tabs').addEventListener('click',function(e){var t=e.target.getAttribute('data-t');if(!t)return;S.t=t;[].forEach.call($('tabs').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')==t)});render()});
+$('q').oninput=function(){S.q=this.value;render()};
+$('sort').onchange=function(){S.sort=this.value;render()};
+$('max').oninput=function(){S.max=+this.value;$('maxv').textContent=S.max>=8000000?'any price':money(S.max);render()};
+$('clear').onclick=function(){S.cmp=[];render()};
+var dcur=0;
+$('grid').addEventListener('click',function(e){var d=e.target.getAttribute('data-d');if(!d)return;
+ var v=V.filter(function(z){return z.id==+d})[0],x=X[v.id],r=rate(v),p=pct(v);dcur=v.id;
+ var rows=[['Original price (new)',money(O[v.id])],['Asking price vs original',Math.round(v.p/O[v.id]*100)+'% of original'],['Year',v.y],['Driven',v.km.toLocaleString('en-IN')+' km'],['Fuel',v.f],['Engine',x[0]],['Power',x[4]],['Transmission',x[1]],['Mileage or range',x[3]],['Owner',x[2]]];
+ $('dbody').innerHTML='<div class="pic">'+pic(v)+'</div><h2>'+v.n+'</h2><div class="price">'+money(v.p)+'<s>'+money(v.m)+'</s></div><div class="deal '+r[0]+'">'+r[1]+' – '+(p>=0?'You save '+money(v.m-v.p):money(v.p-v.m)+' over market value')+'</div><h3>Specifications</h3><table class="spec">'+rows.map(function(a){return '<tr><th>'+a[0]+'</th><td>'+a[1]+'</td></tr>'}).join('')+'</table><h3>Features</h3><ul class="feat">'+x[5].map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><h3>Loan and EMI</h3><div class="emi"><label for="edown">Down payment: <span id="edv"></span></label><input id="edown" type="range" min="0" max="60" step="5" value="20"><label for="erate">Interest rate per year: <span id="erv"></span></label><input id="erate" type="range" min="7" max="16" step="0.5" value="'+(v.t=='car'?9.5:11)+'"><label for="eten">Loan period</label><select id="eten">'+[12,24,36,48,60,84].map(function(m){return '<option value="'+m+'"'+(m==(v.t=='car'?60:36)?' selected':'')+'>'+(m<24?'1 year':m/12+' years')+'</option>'}).join('')+'</select><div id="eout"></div><div class="note">Estimate only. Your lender sets the final rate and fees.</div></div>';
+ dv=v;['edown','erate','eten'].forEach(function(i){$(i).oninput=function(){calc(dv)}});calc(v);$('dmodal').classList.add('on');$('dclose').focus()});
+$('dclose').onclick=function(){$('dmodal').classList.remove('on')};
+$('dmodal').addEventListener('click',function(e){if(e.target==this)this.classList.remove('on')});
+$('doffer').onclick=function(){$('dmodal').classList.remove('on');var b=document.querySelector('[data-o="'+dcur+'"]');if(b)b.click()};
+$('maxv').textContent='any price';render();
+</script>
+</body>
+</html>
